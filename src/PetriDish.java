@@ -58,6 +58,7 @@ public class PetriDish {
         }
         return n;
     }
+
     public int tick() {
         tickNumber++;
         int before = count;
