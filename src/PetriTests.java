@@ -12,36 +12,36 @@ public class PetriTests {
     }
 
     public static void main(String[] args) {
-        Microbe m1 = new Microbe("Alpha", "E.coli", 60, 2.0);
-        m1.eat(15);
-        check("normal eat increases energy", m1.getEnergy() == 75);
+        Microbe zoro = new Microbe("Zoro", "E.coli", 60, 2.0);
+        zoro.eat(15);
+        check("normal eat increases energy", zoro.getEnergy() == 75);
 
-        m1.live();
-        check("normal live subtracts metabolism", m1.getEnergy() == 69 && m1.isAlive());
+        zoro.live();
+        check("normal live subtracts metabolism", zoro.getEnergy() == 69 && zoro.isAlive());
 
-        Microbe parent = new Microbe("Bob", "E.coli", 90, 1.0);
-        Microbe child = parent.divide();
+        Microbe luffy = new Microbe("Luffy", "E.coli", 90, 1.0);
+        Microbe luffyG2 = luffy.divide();
         check("normal divide splits energy and increments gen",
-                child != null && parent.getEnergy() == 45 && child.getEnergy() == 45
-                        && child.getGeneration() == 2 && child.getName().equals("Bob-g2"));
+                luffyG2 != null && luffy.getEnergy() == 45 && luffyG2.getEnergy() == 45
+                        && luffyG2.getGeneration() == 2 && luffyG2.getName().equals("Luffy-g2"));
 
-        PetriDish dish = new PetriDish("Lab", 5);
-        dish.add(parent);
-        dish.add(child);
-        check("normal strongest returns first on tie", dish.strongest() == parent && dish.getCount() == 2);
+        PetriDish dish = new PetriDish("GrandLine", 5);
+        dish.add(luffy);
+        dish.add(luffyG2);
+        check("normal strongest returns first on tie", dish.strongest() == luffy && dish.getCount() == 2);
 
-        Microbe zeroEnergy = new Microbe("Zero", "Yeast", 0, 0.5);
-        check("boundary energy 0 starts alive", zeroEnergy.getEnergy() == 0 && zeroEnergy.isAlive());
+        Microbe brook = new Microbe("Brook", "Yeast", 0, 0.5);
+        check("boundary energy 0 starts alive", brook.getEnergy() == 0 && brook.isAlive());
 
-        zeroEnergy.live();
-        check("boundary energy 0 dies on live", zeroEnergy.getEnergy() == 0 && !zeroEnergy.isAlive());
+        brook.live();
+        check("boundary energy 0 dies on live", brook.getEnergy() == 0 && !brook.isAlive());
 
-        Microbe cap = new Microbe("Cap", "Yeast", 90, 10.0);
-        cap.eat(50);
-        check("boundary energy caps at 100", cap.getEnergy() == 100);
+        Microbe franky = new Microbe("Franky", "Yeast", 90, 10.0);
+        franky.eat(50);
+        check("boundary energy caps at 100", franky.getEnergy() == 100);
 
-        Microbe edgeDiv = new Microbe("Edge", "Yeast", 80, 1.0);
-        check("boundary energy 80 can divide", edgeDiv.canDivide());
+        Microbe nami = new Microbe("Nami", "Yeast", 80, 1.0);
+        check("boundary energy 80 can divide", nami.canDivide());
 
         Microbe bad = new Microbe("   ", null, 500, -3.0);
         check("invalid constructor args use defaults",
@@ -58,19 +58,19 @@ public class PetriTests {
 
         bad.eat(Integer.MAX_VALUE);
         check("invalid huge food avoids overflow and dead cannot eat",
-                bad.getEnergy() == 100 && !zeroEnergy.eat(10));
+                bad.getEnergy() == 100 && !brook.eat(10));
 
-        PetriDish cleanDish = new PetriDish("Clean", 5);
-        Microbe alive1 = new Microbe("A1", "E.coli", 50, 1.0);
-        Microbe deadOne = new Microbe("D1", "E.coli", 1, 1.0);
-        deadOne.live();
-        Microbe alive2 = new Microbe("A2", "E.coli", 50, 1.0);
-        cleanDish.add(alive1);
-        cleanDish.add(deadOne);
-        cleanDish.add(alive2);
+        PetriDish cleanDish = new PetriDish("Alabasta", 5);
+        Microbe robin = new Microbe("Robin", "E.coli", 50, 1.0);
+        Microbe crocodile = new Microbe("Crocodile", "E.coli", 1, 1.0);
+        crocodile.live();
+        Microbe shanks = new Microbe("Shanks", "E.coli", 50, 1.0);
+        cleanDish.add(robin);
+        cleanDish.add(crocodile);
+        cleanDish.add(shanks);
         int removed = cleanDish.removeDead();
         check("removeDead shifts living microbes left",
-                removed == 1 && cleanDish.getCount() == 2 && cleanDish.get(1) == alive2 && cleanDish.get(2) == null);
+                removed == 1 && cleanDish.getCount() == 2 && cleanDish.get(1) == shanks && cleanDish.get(2) == null);
 
         System.out.println("Passed: " + passed + ", Failed: " + failed);
     }
